@@ -1,5 +1,5 @@
 # NDM-1 Inhibitor Discovery (Zinc-Aware Docking) & TPP Riboswitch Analysis
-**Author:** [Adithi V]
+**Author:** Adithi V
 
 ## How to Run the Dashboard Locally
 1. Clone this repository: `git clone https://github.com/[your-username]/NDM1-Inhibitor-Discovery.git`
@@ -85,33 +85,53 @@ This project provides a complete, reproducible framework for screening natural p
 ```
 NDM1-Inhibitor-Discovery/
 │
-├── app.py
-├── README.md
-├── requirements.txt
+├── app.py                        # Streamlit dashboard
+├── README.md                     # Project documentation
+├── requirements.txt              # Python dependencies
 │
-├── pdb_summary.csv
-├── protein_structure.csv
-├── rna_structure.csv
-├── docking_results.csv
-├── zinc_distances.csv
-├── interaction_matrix.csv
-├── admet_properties.csv
-├── pca_coords.csv
-├── ml_metrics.csv
+├── pdb_summary.csv               # Chains, residues, ligands and Zn atoms (4EYL, 2GDI)
+├── protein_structure.csv         # NDM-1 structure quality metrics
+├── rna_structure.csv             # TPP riboswitch sequence and predicted structure
+├── docking_results.csv           # Docking scores (NDM-1 and TPP) for all compounds
+├── zinc_distances.csv            # Ligand-to-Zn1/Zn2 distances
+├── interaction_matrix.csv        # Ligand-by-residue contact matrix
+├── admet_properties.csv          # RDKit descriptors, Lipinski rule of five, QED
+├── pca_coords.csv                # PCA coordinates for chemical space
+├── ml_metrics.csv                # Random Forest performance metrics
+├── kpis.csv                      # Headline values for the dashboard cards
+├── top15_table.csv               # Top-ranked compounds
+├── redocking_result.csv          # Redocking RMSD and pass/fail status
+├── md_rmsd.csv                   # Ligand RMSD over simulation time
+├── shap_importance.csv           # Mean |SHAP| value per descriptor
+├── pubchem_retrieval.csv         # PubChem CIDs, SMILES and InChIKeys
+├── phytochemical_panel_18.csv    # The 18 selected phytochemicals
+├── ligand_descriptors_qc.csv     # Ligand preparation and descriptor QC
+├── validation_checklist.csv      # Docking validation checklist
+├── master_screening_results.csv  # Merged compound table
 │
-├── protein_structure.png
-├── secondary_structure.png
-├── rna_bpp_heatmap.png
-├── rna_arc_diagram.png
-├── redocking_rmsd.png
-├── zinc_boxplot.png
-├── vs_scatter.png
-├── interaction_heatmap.png
-├── best_ligand_2d_map.png
-├── chemical_space_pca.png
-├── md_rmsd.png
-├── md_rmsf.png
-├── roc_curve.png
-└── shap_summary.png
-└── pose_best.pdb           # structure used by the 3D viewer
+├── protein_structure.png         # NDM-1 amino acid composition
+├── bfactor_profile.png           # Cα B-factor flexibility profile
+├── ramachandran.png              # Ramachandran plot
+├── secondary_structure.png       # Secondary-structure strip with Zn sites
+├── rna_bpp_heatmap.png           # Base-pair probability heatmap
+├── rna_arc_diagram.png           # RNA arc diagram
+├── redocking_rmsd.png            # Redocking RMSD and pose overlay
+├── zinc_boxplot.png              # Ligand-Zn distance distribution
+├── vs_scatter.png                # Virtual screening scatter
+├── ndm1_vs_tppr_real18.png       # NDM-1 vs TPP scores for 18 compounds
+├── interaction_heatmap.png       # Active-site interaction heatmap
+├── best_ligand_2d_map.png        # 2D interaction map of the best ligand
+├── admet_radar.png               # Lipinski radar for top hits
+├── admet_lipinski_hist.png       # Lipinski property histograms
+├── chemical_space_pca.png        # Chemical space PCA
+├── md_rmsd.png                   # MD backbone/ligand RMSD
+├── md_rmsf.png                   # MD residue fluctuation
+├── md_hbonds.png                 # Protein-ligand H-bonds (illustrative)
+├── md_mindist.png                # Minimum distance (illustrative)
+├── md_rg.png                     # Radius of gyration (illustrative)
+├── md_fel_all.png                # Free-energy landscapes (illustrative)
+├── confusion_matrix.png          # Random Forest confusion matrix
+├── roc_curve.png                 # ROC curve
+├── shap_summary.png              # SHAP feature importance
+└── pose_best.pdb                 # Structure used by the 3D pose viewer
 ```
