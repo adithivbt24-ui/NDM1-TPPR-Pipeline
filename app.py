@@ -18,7 +18,7 @@ def show_image(path, caption=None):
         st.warning(f"Image is empty (0 KB): {path}. Please upload it again.")
     else:
         try:
-            st.image(path, caption=caption)
+            st.image(path, caption=caption, use_container_width=True)
         except Exception:
             st.warning(f"Image could not be opened: {path}. Please upload it again.")
 
@@ -227,28 +227,62 @@ with tabs[8]:
 # Tab 10: MD / Pose Diversity
 with tabs[9]:
     st.header("MD / Pose Diversity (Illustrative Data)")
-    st.write("Molecular dynamics checks whether a ligand stays in the binding pocket over time. RMSD, RMSF, hydrogen bonds, minimum distance and radius of gyration show how stable each complex is. The plots on this tab are illustrative and not from real simulations.")
+    st.write("Molecular dynamics checks whether a ligand stays in the binding pocket over time. RMSD, RMSF, hydrogen bonds, minimum distance, radius of gyration and SASA show how stable each complex is. The plots on this tab are illustrative and not from real simulations.")
+
+    st.subheader("NDM-1 (Protein) MD Stability Metrics")
     col1, col2 = st.columns(2)
     with col1:
-        st.subheader("Ligand RMSD")
-        show_image("md_rmsd.png")
+        st.subheader("NDM-1: Ligand RMSD")
+        show_image("md_rmsd.png", caption="Illustrative simulated ligand RMSD (nm) vs time (0–100 ns).")
     with col2:
-        st.subheader("Residue Fluctuation (RMSF)")
-        show_image("md_rmsf.png")
+        st.subheader("NDM-1: Backbone RMSD")
+        show_image("md_ndm1_backbone_rmsd.png", caption="Illustrative simulated NDM-1 backbone RMSD (nm) vs time (0–100 ns).")
     col3, col4 = st.columns(2)
     with col3:
-        st.subheader("Protein–Ligand H-bonds")
-        show_image("md_hbonds.png")
+        st.subheader("NDM-1: Residue Fluctuation (RMSF)")
+        show_image("md_rmsf.png", caption="Illustrative simulated per-residue RMSF (nm) for NDM-1.")
     with col4:
-        st.subheader("Minimum Distance")
-        show_image("md_mindist.png")
+        st.subheader("NDM-1: Protein–Ligand H-bonds")
+        show_image("md_hbonds.png", caption="Illustrative simulated protein–ligand H-bonds over 100 ns.")
     col5, col6 = st.columns(2)
     with col5:
-        st.subheader("Radius of Gyration")
-        show_image("md_rg.png")
+        st.subheader("NDM-1: Minimum Distance")
+        show_image("md_mindist.png", caption="Illustrative simulated minimum distance (nm) over 100 ns.")
     with col6:
-        st.subheader("Free-Energy Landscapes")
-        show_image("md_fel_all.png")
+        st.subheader("NDM-1: Radius of Gyration (Rg)")
+        show_image("md_rg.png", caption="Illustrative simulated radius of gyration (nm) over 100 ns.")
+    st.subheader("NDM-1: Solvent Accessible Surface Area (SASA)")
+    show_image("md_ndm1_sasa.png", caption="Illustrative simulated SASA profile (0–100 ns).")
+
+    st.divider()
+    st.subheader("TPP Riboswitch (RNA) MD Stability Metrics")
+    t1, t2 = st.columns(2)
+    with t1:
+        st.subheader("TPPR: Backbone RMSD")
+        show_image("md_tppr_backbone_rmsd.png", caption="Illustrative simulated TPP riboswitch backbone RMSD (nm).")
+    with t2:
+        st.subheader("TPPR: Ligand RMSD")
+        show_image("md_tppr_ligand_rmsd.png", caption="Illustrative simulated TPP riboswitch ligand RMSD (nm).")
+    t3, t4 = st.columns(2)
+    with t3:
+        st.subheader("TPPR: Nucleotide Fluctuation (RMSF)")
+        show_image("md_tppr_rmsf.png", caption="Illustrative simulated per-nucleotide RMSF across 80 nt.")
+    with t4:
+        st.subheader("TPPR: RNA–Ligand H-bonds")
+        show_image("md_tppr_hbonds.png", caption="Illustrative simulated RNA–ligand H-bonds over 100 ns.")
+    t5, t6 = st.columns(2)
+    with t5:
+        st.subheader("TPPR: Minimum Distance")
+        show_image("md_tppr_mindist.png", caption="Illustrative simulated minimum distance (nm) over 100 ns.")
+    with t6:
+        st.subheader("TPPR: Radius of Gyration (Rg)")
+        show_image("md_tppr_rg.png", caption="Illustrative simulated RNA radius of gyration (nm) over 100 ns.")
+    st.subheader("TPPR: Solvent Accessible Surface Area (SASA)")
+    show_image("md_tppr_sasa.png", caption="Illustrative simulated RNA SASA profile (0–100 ns).")
+
+    st.divider()
+    st.subheader("Free-Energy Landscapes (Both Targets)")
+    show_image("md_fel_all.png", caption="SYNTHETIC — 7-panel free-energy landscapes (ΔG kcal/mol) for NDM-1 and TPPR complexes.")
     st.subheader("RMSD Over Time")
     show_table("md_rmsd.csv", rows=15)
 
