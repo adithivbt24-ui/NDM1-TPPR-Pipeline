@@ -1,0 +1,2 @@
+Model,Label_Note,Accuracy,Precision,Recall,F1,ROC_AUC
+Random Forest (5-fold CV),"Top 25% NDM-1 score (≤ -7.67 kcal/mol) — computational, NOT experimental",0.767,0.571,0.267,0.364,0.762

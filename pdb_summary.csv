@@ -1,1 +1,5 @@
-
+PDB_ID,Chain,Residue_Count,Ligands,Zn_Atoms
+4EYL,A,231,0RV,2
+4EYL,B,240,0RV,2
+2GDI,X,78,"CCC, GTP, K, NA, TPP",0
+2GDI,Y,78,"CCC, GTP, TPP",0

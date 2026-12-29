@@ -1,0 +1,2 @@
+PDB_ID,Chain,Length_nt,Sequence,MFE_dot_bracket,MFE_kcal_mol,Centroid_dot_bracket,Ensemble_dG_kcal_mol
+2GDI,X,78,GACUCGGGGUGCCCUUCUGCGUGAAGGCUGAGAAAUACCCGUAUCACCUGAUCUGGAUAAUGCCAGCGUAGGGAAGUU,((..((((..(((.(((.....)))))).........))))..)).((((..((((......))))..))))......,-21.9,((..((((......(((.....)))............))))..)).((((..((((......))))..))))......,-23.44
