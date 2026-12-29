@@ -1,0 +1,2 @@
+Target,Method,Heavy_Atoms,RMSD_Angstrom,Threshold_Angstrom,Status
+NDM-1 (4EYL),DEMO DATA (simulated),24,1.09,2.0,PASS
