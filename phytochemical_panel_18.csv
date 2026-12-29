@@ -1,0 +1,19 @@
+Compound,Source,NDM1_Score,TPPR_Score,Zn_Coordinating_DEMO,Note,Rank_In_Group,SMILES,MW,LogP,TPSA,PAINS_Alert,GramNeg_Permeability_Proxy
+EGCG,Real,-9.5,-9.4,True,,1,Oc1cc(O)c2c(c1)O[C@H](c1cc(O)c(O)c(O)c1)[C@@H](OC(=O)c1cc(O)c(O)c(O)c1)C2,458.4,2.23,197.4,catechol_A(92),Challenging
+Ursolic acid,Real,-9.3,-7.9,False,,2,CC1CCC2(CCC3(C)C(=CCC4C5(C)CCC(O)C(C)(C)C5CCC43C)C2C1C)C(=O)O,456.7,7.09,57.5,Clean,Challenging
+Ellagic Acid,Real,-8.9,-8.5,True,,3,O=c1oc2c(O)c(O)cc3c(=O)oc4c(O)c(O)cc1c4c23,302.2,1.31,141.3,catechol_A(92),Challenging
+Berberine,Real,-8.6,-8.1,False,,4,COc1ccc2cc3[n+](cc2c1OC)CCc1cc2c(cc1-3)OCO2,336.4,3.1,40.8,Clean,Favorable
+Myricetin,Real,-8.5,-8.2,True,,5,O=c1c(O)c(-c2cc(O)c(O)c(O)c2)oc2cc(O)cc(O)c12,318.2,1.69,151.6,catechol_A(92),Challenging
+Luteolin,Real,-8.5,-7.2,True,,6,O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,286.2,2.28,111.1,catechol_A(92),Favorable
+Quercetin,Real,-8.4,-8.2,False,,7,O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,302.2,1.99,131.4,catechol_A(92),Challenging
+Baicalein,Real,-8.2,-7.8,True,,8,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,270.2,2.58,90.9,catechol_A(92),Favorable
+Kaempferol,Real,-8.1,-7.6,True,,9,O=c1c(O)c(-c2ccc(O)cc2)oc2cc(O)cc(O)c12,286.2,2.28,111.1,Clean,Favorable
+Apigenin,Real,-8.1,-7.7,False,,10,O=c1cc(-c2ccc(O)cc2)oc2cc(O)cc(O)c12,270.2,2.58,90.9,Clean,Favorable
+Curcumin,Real,-7.9,-8.0,True,,11,COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O,368.4,3.37,93.1,Clean,Challenging
+Catechin,Real,-7.6,-7.8,False,,12,Oc1cc(O)c2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)C2,290.3,1.55,110.4,catechol_A(92),Favorable
+Magnolol,Real,-7.5,-7.5,False,,13,C=CCc1ccc(O)c(-c2cc(CC=C)ccc2O)c1,266.3,4.22,40.5,Clean,Favorable
+Naringenin,Real,-7.3,-6.9,False,,14,O=C1CC(c2ccc(O)cc2)Oc2cc(O)cc(O)c12,272.3,2.51,87.0,Clean,Favorable
+Andrographolide,Real,-7.1,-6.3,False,,15,C=C1CCC2C(C)(C(=O)O)CCCC2(C)C1C/C=C1/CCOC1=O,332.4,4.11,63.6,Clean,Favorable
+Resveratrol,Real,-6.9,-7.0,False,,16,Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1,228.2,2.97,60.7,Clean,Favorable
+Gallic acid,Real,-6.2,-6.0,False,,17,O=C(O)c1cc(O)c(O)c(O)c1,170.1,0.5,98.0,catechol_A(92),Favorable
+Thymol,Real,-5.5,-5.3,False,,18,Cc1ccc(C(C)C)c(O)c1,150.2,2.82,20.2,Clean,Favorable

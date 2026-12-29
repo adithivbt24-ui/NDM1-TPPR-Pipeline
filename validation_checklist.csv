@@ -1,0 +1,10 @@
+Step,Target,Status,Note
+1. RCSB Crystal Structures,"4EYL, 4EXS, 2GDI",DONE (Real),Downloaded & parsed with Biopython
+2. 4EXS Zn & L-captopril Audit,NDM-1 (4EXS/X8Z),DONE (Real),"Zn1-Zn2, His/Asp/Cys & X8Z distances computed"
+3. 2GDI TPP Pocket Audit,TPP Riboswitch (2GDI),DONE (Real),RNA nucleotides within 4.0 A of TPP listed
+4. ViennaRNA Secondary Folding,TPP Riboswitch (2GDI),DONE (Real),"MFE, centroid, ensemble dG, 1-based BPP & P-stems"
+5. RDKit 3D MMFF94 & PAINS,18 real ligands,DONE (Real),3D conformer QC + PAINS + permeability proxy
+6. Redocking Validation,4EXS / X8Z,DEMO (Template),Run AutoDock4Zn redocking (<2.0 A) for wet-lab report
+7. RNA-aware rDock Control,2GDI / TPP,Pending,Use rDock for RNA positive-control redocking
+8. Production MD (GROMACS),NDM-1 & TPPR,SYNTHETIC Demo,Illustrative plots only; run real 100 ns MD later
+9. Experimental IC50 / MIC,Top hits (EGCG etc.),Pending,Required to confirm computational predictions
