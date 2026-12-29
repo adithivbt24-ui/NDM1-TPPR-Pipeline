@@ -11,27 +11,42 @@ st.title("NDM-1 Inhibitor Discovery & TPP Riboswitch Analysis")
 
 # ---------- Small helper functions (keep the tabs short and simple) ----------
 def show_image(path, caption=None):
-    """Show an image if the file exists, otherwise show a small warning."""
-    if os.path.exists(path):
-        st.image(path, caption=caption)
-    else:
+    """Show an image if the file exists and is valid, otherwise show a small warning."""
+    if not os.path.exists(path):
         st.warning(f"Image not found: {path}")
-
-
-def show_table(path, rows=None, download_name=None):
-    """Show a CSV as a table with a download button underneath."""
-    if os.path.exists(path):
-        df = pd.read_csv(path)
-        st.dataframe(df if rows is None else df.head(rows), hide_index=True)
-        st.download_button(
-            label=f"Download {download_name or path}",
-            data=df.to_csv(index=False).encode("utf-8"),
-            file_name=download_name or path,
-            mime="text/csv",
-            key=f"dl_{path}",
-        )
+    elif os.path.getsize(path) == 0:
+        st.warning(f"Image is empty (0 KB): {path}. Please upload it again.")
     else:
-        st.warning(f"Table not found: {path}")
+        try:
+            st.image(path, caption=caption)
+        except Exception:
+            st.warning(f"Image could not be opened: {path}. Please upload it again.")
+
+
+_button_count = [0]  # gives every download button its own unique key
+
+
+def show_table(path, rows=None, download_name=None, optional=False):
+    """Show a CSV as a neat table (with index column) and a download button underneath."""
+    if not os.path.exists(path):
+        if not optional:
+            st.warning(f"Table not found: {path}")
+        return
+    try:
+        df = pd.read_csv(path)
+    except Exception:
+        # An empty or broken CSV should never crash the whole dashboard
+        st.warning(f"Table is empty or unreadable: {path}. Please upload it again.")
+        return
+    st.dataframe(df if rows is None else df.head(rows))
+    _button_count[0] += 1
+    st.download_button(
+        label=f"Download {download_name or path}",
+        data=df.to_csv(index=False).encode("utf-8"),
+        file_name=download_name or path,
+        mime="text/csv",
+        key=f"dl_{path}_{_button_count[0]}",
+    )
 
 
 # Define 12 explicit tabs to separate the analytical workflow completely
@@ -56,22 +71,11 @@ with tabs[0]:
     st.write("NDM-1 (New Delhi metallo-β-lactamase-1) uses a di-zinc active site to break down penicillins, cephalosporins and carbapenems. This application screens 18 natural products against NDM-1 (PDB: 4EYL) and compares them with the TPP riboswitch RNA (PDB: 2GDI).")
     st.write("The tabs follow the workflow from structure analysis to docking, zinc and interaction analysis, drug-likeness, chemical space, MD stability and explainable machine learning.")
 
-    # Headline values (from kpis.csv). Redocking, Zn hits and MD are demonstration data.
-    if os.path.exists("kpis.csv"):
-        k = pd.read_csv("kpis.csv").iloc[0]
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Redocking RMSD (demo)", f"{k['Redocking_RMSD_A']} Å")
-        c2.metric("Best docking score", f"{k['Best_Vina_Score_kcal_mol']} kcal/mol", k["Best_Ligand"], delta_color="off")
-        c3.metric("Zn-coordination hits (demo)", int(k["Zn_Coordination_Hits"]))
-        c4.metric("Real compounds docked", int(k["Real_User_Docked"]))
-
     st.divider()
     st.subheader("Selected Phytochemical Panel")
-    st.write("The 18 natural products screened in this study, with their PubChem identifiers.")
-    if os.path.exists("pubchem_retrieval.csv"):
-        show_table("pubchem_retrieval.csv")
-    else:
-        show_table("phytochemical_panel_18.csv")
+    st.write("The 18 natural products screened in this study, with their compound class, typical plant source and docking scores.")
+    show_table("phytochemical_panel_18.csv")
+    show_table("pubchem_retrieval.csv", optional=True)
 
 # Tab 2: Protein Structure
 with tabs[1]:
@@ -95,6 +99,8 @@ with tabs[1]:
     show_table("pdb_summary.csv")
     st.subheader("Structure Quality Metrics")
     show_table("protein_structure.csv")
+    st.subheader("Zinc-Binding Residues")
+    show_table("zn_site_residues.csv", optional=True)
 
 # Tab 3: RNA Structure
 with tabs[2]:
@@ -155,6 +161,7 @@ with tabs[5]:
         show_table("zinc_distances.csv")
     with col4:
         st.subheader("Interaction Matrix")
+        st.caption("Codes: 0 = none, 1 = hydrophobic, 2 = H-bond, 3 = Zn contact (demo)")
         show_table("interaction_matrix.csv")
 
 # Tab 7: 3D Pose Explorer
@@ -206,8 +213,8 @@ with tabs[7]:
         show_image("admet_lipinski_hist.png")
     st.subheader("ADMET Properties (All Compounds)")
     show_table("admet_properties.csv")
-    st.subheader("Ligand Descriptor Quality Control")
-    show_table("ligand_descriptors_qc.csv")
+    st.subheader("Ligand Descriptor Quality Control (optional)")
+    show_table("ligand_descriptors_qc.csv", optional=True)
 
 # Tab 9: Chemical Space
 with tabs[8]:
@@ -270,3 +277,5 @@ with tabs[11]:
     show_table("master_screening_results.csv")
     st.subheader("Phytochemical Panel")
     show_table("phytochemical_panel_18.csv")
+    st.subheader("Validation Checklist")
+    show_table("validation_checklist.csv")
